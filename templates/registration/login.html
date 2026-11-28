@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h1>Log in</h1>
+  <p class="muted">Keep track of where your money goes each month.</p>
+  <form method="post">
+    {% csrf_token %}
+    {% include "partials/form_fields.html" %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit" class="btn full">Log in</button>
+  </form>
+  <p class="muted center">No account yet? <a href="{% url 'signup' %}">Sign up</a></p>
+</div>
+{% endblock %}

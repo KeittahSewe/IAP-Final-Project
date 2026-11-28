@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.core.validators import MinValueValidator
 from django.db import models
 from django.utils import timezone
@@ -19,6 +20,9 @@ class Expense(models.Model):
         CASH = "CASH", "Cash"
         CARD = "CARD", "Card"
 
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="expenses"
+    )
     title = models.CharField(max_length=100)
     amount = models.DecimalField(
         max_digits=10, decimal_places=2, validators=[MinValueValidator(1)]
@@ -41,6 +45,9 @@ class Expense(models.Model):
 class MonthlyBudget(models.Model):
     """How much a student plans to spend in a given month."""
 
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="budgets"
+    )
     year = models.PositiveIntegerField()
     month = models.PositiveSmallIntegerField()
     amount = models.DecimalField(
@@ -49,8 +56,8 @@ class MonthlyBudget(models.Model):
 
     class Meta:
         constraints = [
-            models.UniqueConstraint(fields=["year", "month"], name="one_budget_per_month")
+            models.UniqueConstraint(fields=["user", "year", "month"], name="one_budget_per_month")
         ]
 
     def __str__(self):
-        return f"{self.month}/{self.year}: KES {self.amount}"
+        return f"{self.user} {self.month}/{self.year}: KES {self.amount}"

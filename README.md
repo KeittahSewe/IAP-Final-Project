@@ -27,7 +27,7 @@ University and college students who manage their own monthly upkeep. Each studen
 - [x] Phase 4: Forms
 - [x] Phase 5: Database
 - [x] Phase 6: CRUD
-- [ ] Phase 7: Authentication
+- [x] Phase 7: Authentication
 - [ ] Phase 8: Security
 - [ ] Phase 9: APIs
 - [ ] Phase 10: Deployment
@@ -42,6 +42,7 @@ University and college students who manage their own monthly upkeep. Each studen
 | Forms | `expenses/forms.py` (validation, for example no expenses dated in the future) |
 | Database | `expenses/models.py` (`Expense`, `MonthlyBudget`), migrations, Django admin |
 | CRUD | Create, list, edit and delete views in `expenses/views.py`, with search, filters and pagination |
+| Authentication | Sign up, log in, log out, `login_required`, every expense belongs to a user |
 
 ## Running it
 
@@ -61,8 +62,6 @@ python manage.py runserver
 Then open http://127.0.0.1:8000.
 
 Run the tests with `python manage.py test`.
-
-There are no user accounts yet, so everyone sees the same data. Accounts come in the Authentication phase.
 
 ## Project structure
 

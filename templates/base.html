@@ -9,12 +9,23 @@
 <body>
   <header class="topbar">
     <a class="brand" href="{% url 'dashboard' %}">Pesa<span>Track</span></a>
-    <nav>
-      <a href="{% url 'dashboard' %}">Dashboard</a>
-      <a href="{% url 'expense_list' %}">Expenses</a>
-      <a href="{% url 'budget' %}">Budget</a>
-      <a class="btn btn-small" href="{% url 'expense_add' %}">+ Add expense</a>
-    </nav>
+    {% if user.is_authenticated %}
+      <nav>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'expense_list' %}">Expenses</a>
+        <a href="{% url 'budget' %}">Budget</a>
+        <a class="btn btn-small" href="{% url 'expense_add' %}">+ Add expense</a>
+        <form method="post" action="{% url 'logout' %}" class="inline">
+          {% csrf_token %}
+          <button type="submit" class="link-button">Log out ({{ user.username }})</button>
+        </form>
+      </nav>
+    {% else %}
+      <nav>
+        <a href="{% url 'login' %}">Log in</a>
+        <a class="btn btn-small" href="{% url 'signup' %}">Sign up</a>
+      </nav>
+    {% endif %}
   </header>
 
   <main class="container">
