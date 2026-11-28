@@ -24,7 +24,7 @@ University and college students who manage their own monthly upkeep. Each studen
 - [x] Phase 1: HTML/CSS
 - [x] Phase 2: Python
 - [x] Phase 3: Django
-- [ ] Phase 4: Forms
+- [x] Phase 4: Forms
 - [ ] Phase 5: Database
 - [ ] Phase 6: CRUD
 - [ ] Phase 7: Authentication
@@ -39,6 +39,7 @@ University and college students who manage their own monthly upkeep. Each studen
 | HTML/CSS | `prototype/` (static mock-up pages), later `templates/` and `static/css/style.css` |
 | Python | `python_basics/tracker.py` (classes, lists, dictionaries, file handling, a command-line version) |
 | Django | `pesatrack/` project, `expenses/` app, templates that extend `base.html` |
+| Forms | `expenses/forms.py` (validation, for example no expenses dated in the future) |
 
 ## Running it
 
@@ -57,7 +58,7 @@ Then open http://127.0.0.1:8000.
 
 Run the tests with `python manage.py test`.
 
-At this stage the pages show sample data so the layout can be checked. Real data comes in later phases.
+At this stage expenses you add are kept in your browser session. They move into a real database in the next phase.
 
 ## Project structure
 

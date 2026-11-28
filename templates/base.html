@@ -12,10 +12,15 @@
     <nav>
       <a href="{% url 'dashboard' %}">Dashboard</a>
       <a href="{% url 'expense_list' %}">Expenses</a>
+      <a href="{% url 'budget' %}">Budget</a>
+      <a class="btn btn-small" href="{% url 'expense_add' %}">+ Add expense</a>
     </nav>
   </header>
 
   <main class="container">
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
     {% block content %}{% endblock %}
   </main>
 

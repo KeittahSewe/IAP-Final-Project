@@ -4,6 +4,7 @@
 {% block content %}
 <div class="page-head">
   <h1>Expenses</h1>
+  <a class="btn" href="{% url 'expense_add' %}">+ Add expense</a>
 </div>
 
 <div class="card table-wrap">
@@ -15,13 +16,13 @@
       {% for e in expenses %}
         <tr>
           <td>{{ e.date|date:"j M Y" }}</td>
-          <td>{{ e.title }}</td>
-          <td>{{ e.category }}</td>
-          <td>{{ e.payment_method }}</td>
+          <td>{{ e.title }}{% if e.note %}<div class="muted small">{{ e.note|truncatechars:60 }}</div>{% endif %}</td>
+          <td>{{ e.get_category_display }}</td>
+          <td>{{ e.get_payment_method_display }}</td>
           <td class="num">{{ e.amount|floatformat:2|intcomma }}</td>
         </tr>
       {% empty %}
-        <tr><td colspan="5" class="muted center">No expenses yet.</td></tr>
+        <tr><td colspan="5" class="muted center">No expenses yet. <a href="{% url 'expense_add' %}">Add one.</a></td></tr>
       {% endfor %}
     </tbody>
   </table>

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Budget{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h1>Budget for {{ month_name }}</h1>
+  <p class="muted">How much do you plan to spend this month? The dashboard will warn you as you get close.</p>
+  <form method="post">
+    {% csrf_token %}
+    {% include "partials/form_fields.html" %}
+    <button type="submit" class="btn">Save budget</button>
+    <a href="{% url 'dashboard' %}">Cancel</a>
+  </form>
+</div>
+{% endblock %}
