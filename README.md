@@ -30,7 +30,7 @@ University and college students who manage their own monthly upkeep. Each studen
 - [x] Phase 7: Authentication
 - [x] Phase 8: Security
 - [x] Phase 9: APIs
-- [ ] Phase 10: Deployment
+- [x] Phase 10: Deployment
 
 ## Course concepts covered so far
 
@@ -45,6 +45,7 @@ University and college students who manage their own monthly upkeep. Each studen
 | Authentication | Sign up, log in, log out, `login_required`, every expense belongs to a user |
 | Security | Secrets in environment variables, secure cookies and headers in production, users can't reach each other's data |
 | APIs | `/api/expenses/` and `/api/summary/` return JSON |
+| Deployment | WhiteNoise for static files, Gunicorn, `DEPLOYMENT.md` |
 
 ## Running it
 
@@ -85,6 +86,10 @@ You need to be logged in (the API uses your browser session). If you aren't, it 
 
 If you leave out `year` and `month` you get the current month.
 
+## Deployment
+
+See `DEPLOYMENT.md` for step-by-step instructions for PythonAnywhere.
+
 ## Project structure
 
 ```
@@ -95,3 +100,9 @@ expenses/         the Django app
 templates/        shared templates (base layout and more)
 static/css/       styling
 ```
+
+## Ideas for later
+
+- Export expenses to CSV
+- Charts that compare spending across months
+- Real-time budget alerts with WebSockets (Django Channels)

@@ -189,3 +189,9 @@ class ApiTests(TestCase):
         self.client.force_login(self.alice)
         response = self.client.get(reverse("api_summary"), {"month": "13"})
         self.assertEqual(response.status_code, 400)
+
+
+class DeploymentTests(TestCase):
+    def test_static_css_is_served(self):
+        from django.contrib.staticfiles import finders
+        self.assertIsNotNone(finders.find("css/style.css"))
