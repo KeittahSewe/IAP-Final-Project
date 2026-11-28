@@ -22,7 +22,7 @@ University and college students who manage their own monthly upkeep. Each studen
 ## Progress
 
 - [x] Phase 1: HTML/CSS
-- [ ] Phase 2: Python
+- [x] Phase 2: Python
 - [ ] Phase 3: Django
 - [ ] Phase 4: Forms
 - [ ] Phase 5: Database
@@ -37,7 +37,16 @@ University and college students who manage their own monthly upkeep. Each studen
 | Concept | Where it is |
 |---|---|
 | HTML/CSS | `prototype/` (static mock-up pages), later `templates/` and `static/css/style.css` |
+| Python | `python_basics/tracker.py` (classes, lists, dictionaries, file handling, a command-line version) |
 
-## Viewing it
+## Running it
 
-Open `prototype/index.html` in a browser. The pages are static for now. They show what the app will look like before any back end exists.
+The Python version runs in the terminal and saves data to a JSON file.
+
+```bash
+cd python_basics
+python tracker.py
+python -m unittest test_tracker.py
+```
+
+The HTML mock-up is still in `prototype/`.
