@@ -25,7 +25,7 @@ University and college students who manage their own monthly upkeep. Each studen
 - [x] Phase 2: Python
 - [x] Phase 3: Django
 - [x] Phase 4: Forms
-- [ ] Phase 5: Database
+- [x] Phase 5: Database
 - [ ] Phase 6: CRUD
 - [ ] Phase 7: Authentication
 - [ ] Phase 8: Security
@@ -40,6 +40,7 @@ University and college students who manage their own monthly upkeep. Each studen
 | Python | `python_basics/tracker.py` (classes, lists, dictionaries, file handling, a command-line version) |
 | Django | `pesatrack/` project, `expenses/` app, templates that extend `base.html` |
 | Forms | `expenses/forms.py` (validation, for example no expenses dated in the future) |
+| Database | `expenses/models.py` (`Expense`, `MonthlyBudget`), migrations, Django admin |
 
 ## Running it
 
@@ -51,6 +52,8 @@ venv\Scripts\activate
 source venv/bin/activate
 
 pip install -r requirements.txt
+python manage.py migrate
+python manage.py createsuperuser   # optional, for /admin
 python manage.py runserver
 ```
 
@@ -58,7 +61,7 @@ Then open http://127.0.0.1:8000.
 
 Run the tests with `python manage.py test`.
 
-At this stage expenses you add are kept in your browser session. They move into a real database in the next phase.
+There are no user accounts yet, so everyone sees the same data. Accounts come in the Authentication phase.
 
 ## Project structure
 

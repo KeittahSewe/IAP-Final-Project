@@ -13,7 +13,7 @@
       <tr><th>Date</th><th>Title</th><th>Category</th><th>Paid with</th><th class="num">Amount (KES)</th></tr>
     </thead>
     <tbody>
-      {% for e in expenses %}
+      {% for e in object_list %}
         <tr>
           <td>{{ e.date|date:"j M Y" }}</td>
           <td>{{ e.title }}{% if e.note %}<div class="muted small">{{ e.note|truncatechars:60 }}</div>{% endif %}</td>
