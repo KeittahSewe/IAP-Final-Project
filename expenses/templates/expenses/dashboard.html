@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>{{ month_name }}</h1>
+<p class="muted">Showing sample data for now.</p>
+
+<section class="stats">
+  <div class="stat">
+    <span class="stat-label">Spent this month</span>
+    <span class="stat-value">KES {{ total|floatformat:2|intcomma }}</span>
+    <span class="muted">{{ count }} expense{{ count|pluralize }}</span>
+  </div>
+  <div class="stat">
+    <span class="stat-label">Budget</span>
+    <span class="stat-value">KES {{ budget|floatformat:2|intcomma }}</span>
+  </div>
+  <div class="stat">
+    <span class="stat-label">Remaining</span>
+    <span class="stat-value">KES {{ remaining|floatformat:2|intcomma }}</span>
+  </div>
+</section>
+
+<div class="progress">
+  <div class="progress-bar" style="width: {{ percent_used }}%"></div>
+</div>
+<p class="muted">{{ percent_used }}% of your budget used</p>
+
+<div class="grid-2">
+  <section class="card">
+    <h2>Spending by category</h2>
+    {% for c in by_category %}
+      <div class="cat-row">
+        <div class="cat-label"><span>{{ c.category }}</span><span>KES {{ c.total|floatformat:2|intcomma }}</span></div>
+        <div class="cat-bar"><div style="width: {{ c.width }}%"></div></div>
+      </div>
+    {% endfor %}
+  </section>
+
+  <section class="card">
+    <h2>Recent expenses</h2>
+    {% for e in recent %}
+      <div class="recent-row">
+        <div>
+          <strong>{{ e.title }}</strong>
+          <div class="muted small">{{ e.category }} · {{ e.date|date:"j M" }} · {{ e.payment_method }}</div>
+        </div>
+        <span>KES {{ e.amount|floatformat:2|intcomma }}</span>
+      </div>
+    {% endfor %}
+    <p><a href="{% url 'expense_list' %}">See all expenses</a></p>
+  </section>
+</div>
+{% endblock %}

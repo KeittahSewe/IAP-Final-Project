@@ -5,6 +5,7 @@ The same idea as the web app, written in plain Python first:
 record expenses, set a monthly budget and see a summary.
 Data is saved to a JSON file so it survives between runs.
 """
+
 import json
 from dataclasses import asdict, dataclass, field
 from datetime import date
@@ -123,8 +124,14 @@ def show_summary(tracker):
 
 def main():
     tracker = ExpenseTracker.load(DATA_FILE)
-    menu = {"1": "Add expense", "2": "List expenses", "3": "Delete expense",
-            "4": "Set monthly budget", "5": "Summary", "6": "Save and quit"}
+    menu = {
+        "1": "Add expense",
+        "2": "List expenses",
+        "3": "Delete expense",
+        "4": "Set monthly budget",
+        "5": "Summary",
+        "6": "Save and quit",
+    }
 
     while True:
         print("\n--- PesaTrack ---")
@@ -144,7 +151,9 @@ def main():
                 if not tracker.expenses:
                     print("No expenses yet.")
                 for i, e in enumerate(tracker.expenses, start=1):
-                    print(f"{i}. {e.date}  {e.title:<25} KES {e.amount:>10,.2f}  {CATEGORIES[e.category]}")
+                    print(
+                        f"{i}. {e.date}  {e.title:<25} KES {e.amount:>10,.2f}  {CATEGORIES[e.category]}"
+                    )
             elif choice == "3":
                 index = int(input("Number to delete: ")) - 1
                 removed = tracker.remove(index)

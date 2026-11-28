@@ -23,7 +23,7 @@ University and college students who manage their own monthly upkeep. Each studen
 
 - [x] Phase 1: HTML/CSS
 - [x] Phase 2: Python
-- [ ] Phase 3: Django
+- [x] Phase 3: Django
 - [ ] Phase 4: Forms
 - [ ] Phase 5: Database
 - [ ] Phase 6: CRUD
@@ -38,15 +38,34 @@ University and college students who manage their own monthly upkeep. Each studen
 |---|---|
 | HTML/CSS | `prototype/` (static mock-up pages), later `templates/` and `static/css/style.css` |
 | Python | `python_basics/tracker.py` (classes, lists, dictionaries, file handling, a command-line version) |
+| Django | `pesatrack/` project, `expenses/` app, templates that extend `base.html` |
 
 ## Running it
 
-The Python version runs in the terminal and saves data to a JSON file.
-
 ```bash
-cd python_basics
-python tracker.py
-python -m unittest test_tracker.py
+python -m venv venv
+# Windows
+venv\Scripts\activate
+# Mac/Linux
+source venv/bin/activate
+
+pip install -r requirements.txt
+python manage.py runserver
 ```
 
-The HTML mock-up is still in `prototype/`.
+Then open http://127.0.0.1:8000.
+
+Run the tests with `python manage.py test`.
+
+At this stage the pages show sample data so the layout can be checked. Real data comes in later phases.
+
+## Project structure
+
+```
+prototype/        phase 1 static HTML mock-up
+python_basics/    phase 2 command-line version
+pesatrack/        Django project settings and main URLs
+expenses/         the Django app
+templates/        shared templates (base layout and more)
+static/css/       styling
+```
