@@ -8,7 +8,7 @@ from django.utils import timezone
 from .models import Expense, MonthlyBudget
 
 
-class DatabaseTests(TestCase):
+class ExpenseTests(TestCase):
     def setUp(self):
         self.today = timezone.localdate()
         Expense.objects.create(title="Lunch", amount=Decimal("250"), category="FOOD")
@@ -56,3 +56,31 @@ class DatabaseTests(TestCase):
         response = self.client.get(reverse("dashboard"))
         self.assertContains(response, "350.00")
         self.assertContains(response, "Over budget by")
+
+    def test_edit_expense(self):
+        lunch = Expense.objects.get(title="Lunch")
+        self.client.post(
+            reverse("expense_edit", args=[lunch.pk]),
+            self.expense_data(title="Lunch and soda", amount="300", category="FOOD"),
+        )
+        lunch.refresh_from_db()
+        self.assertEqual(lunch.title, "Lunch and soda")
+        self.assertEqual(lunch.amount, Decimal("300"))
+
+    def test_delete_expense(self):
+        lunch = Expense.objects.get(title="Lunch")
+        self.assertEqual(self.client.get(reverse("expense_delete", args=[lunch.pk])).status_code, 200)
+        self.client.post(reverse("expense_delete", args=[lunch.pk]))
+        self.assertFalse(Expense.objects.filter(pk=lunch.pk).exists())
+
+    def test_edit_missing_expense_is_404(self):
+        self.assertEqual(self.client.get(reverse("expense_edit", args=[9999])).status_code, 404)
+
+    def test_search_and_filter(self):
+        response = self.client.get(reverse("expense_list"), {"category": "TRANSPORT"})
+        self.assertContains(response, "Matatu fare")
+        self.assertNotContains(response, "Lunch")
+
+        response = self.client.get(reverse("expense_list"), {"q": "lunch"})
+        self.assertContains(response, "Lunch")
+        self.assertNotContains(response, "Matatu fare")

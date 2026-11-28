@@ -26,3 +26,13 @@ class BudgetForm(forms.Form):
     amount = forms.DecimalField(
         label="Budget for this month (KES)", min_value=1, max_digits=10, decimal_places=2
     )
+
+
+class ExpenseFilterForm(forms.Form):
+    q = forms.CharField(required=False, label="Search")
+    category = forms.ChoiceField(
+        required=False, choices=[("", "All categories")] + list(Expense.Category.choices)
+    )
+    month = forms.CharField(
+        required=False, widget=forms.DateInput(attrs={"type": "month"}), label="Month"
+    )

@@ -26,7 +26,7 @@ University and college students who manage their own monthly upkeep. Each studen
 - [x] Phase 3: Django
 - [x] Phase 4: Forms
 - [x] Phase 5: Database
-- [ ] Phase 6: CRUD
+- [x] Phase 6: CRUD
 - [ ] Phase 7: Authentication
 - [ ] Phase 8: Security
 - [ ] Phase 9: APIs
@@ -41,6 +41,7 @@ University and college students who manage their own monthly upkeep. Each studen
 | Django | `pesatrack/` project, `expenses/` app, templates that extend `base.html` |
 | Forms | `expenses/forms.py` (validation, for example no expenses dated in the future) |
 | Database | `expenses/models.py` (`Expense`, `MonthlyBudget`), migrations, Django admin |
+| CRUD | Create, list, edit and delete views in `expenses/views.py`, with search, filters and pagination |
 
 ## Running it
 

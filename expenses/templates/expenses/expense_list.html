@@ -7,10 +7,25 @@
   <a class="btn" href="{% url 'expense_add' %}">+ Add expense</a>
 </div>
 
+<form method="get" class="filters card">
+  {% for field in filter_form %}
+    <div class="field">
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+    </div>
+  {% endfor %}
+  <div class="filter-actions">
+    <button type="submit" class="btn">Filter</button>
+    <a href="{% url 'expense_list' %}">Clear</a>
+  </div>
+</form>
+
+<p class="muted">Total for this view: <strong>KES {{ filtered_total|floatformat:2|intcomma }}</strong></p>
+
 <div class="card table-wrap">
   <table>
     <thead>
-      <tr><th>Date</th><th>Title</th><th>Category</th><th>Paid with</th><th class="num">Amount (KES)</th></tr>
+      <tr><th>Date</th><th>Title</th><th>Category</th><th>Paid with</th><th class="num">Amount (KES)</th><th></th></tr>
     </thead>
     <tbody>
       {% for e in object_list %}
@@ -20,11 +35,23 @@
           <td>{{ e.get_category_display }}</td>
           <td>{{ e.get_payment_method_display }}</td>
           <td class="num">{{ e.amount|floatformat:2|intcomma }}</td>
+          <td class="actions">
+            <a href="{% url 'expense_edit' e.pk %}">Edit</a>
+            <a class="danger" href="{% url 'expense_delete' e.pk %}">Delete</a>
+          </td>
         </tr>
       {% empty %}
-        <tr><td colspan="5" class="muted center">No expenses yet. <a href="{% url 'expense_add' %}">Add one.</a></td></tr>
+        <tr><td colspan="6" class="muted center">No expenses match.</td></tr>
       {% endfor %}
     </tbody>
   </table>
 </div>
+
+{% if is_paginated %}
+<div class="pagination">
+  {% if page_obj.has_previous %}<a href="?{{ querystring }}&page={{ page_obj.previous_page_number }}">&laquo; Previous</a>{% endif %}
+  <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}<a href="?{{ querystring }}&page={{ page_obj.next_page_number }}">Next &raquo;</a>{% endif %}
+</div>
+{% endif %}
 {% endblock %}

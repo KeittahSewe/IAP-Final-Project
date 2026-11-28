@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Delete expense{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h1>Delete expense?</h1>
+  <p>This will remove <strong>{{ object.title }}</strong> (KES {{ object.amount|floatformat:2|intcomma }}, {{ object.date|date:"j M Y" }}). You can't undo this.</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, delete</button>
+    <a href="{% url 'expense_list' %}">Cancel</a>
+  </form>
+</div>
+{% endblock %}
