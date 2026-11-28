@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | PesaTrack</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Pesa<span>Track</span></a>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="expenses.html">Expenses</a>
+      <a class="btn btn-small" href="add-expense.html">+ Add expense</a>
+      <a href="login.html">Log out</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>November 2026</h1>
+
+    <section class="stats">
+      <div class="stat">
+        <span class="stat-label">Spent this month</span>
+        <span class="stat-value">KES 3,860.00</span>
+        <span class="muted">12 expenses</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Budget</span>
+        <span class="stat-value">KES 8,000.00</span>
+        <a href="#">Change</a>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Remaining</span>
+        <span class="stat-value">KES 4,140.00</span>
+      </div>
+    </section>
+
+    <div class="progress">
+      <div class="progress-bar" style="width: 48%"></div>
+    </div>
+    <p class="muted">48% of your budget used</p>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>Spending by category</h2>
+        <div class="cat-row">
+          <div class="cat-label"><span>Food</span><span>KES 1,900.00</span></div>
+          <div class="cat-bar"><div style="width: 100%"></div></div>
+        </div>
+        <div class="cat-row">
+          <div class="cat-label"><span>Transport</span><span>KES 1,100.00</span></div>
+          <div class="cat-bar"><div style="width: 58%"></div></div>
+        </div>
+        <div class="cat-row">
+          <div class="cat-label"><span>Airtime &amp; Data</span><span>KES 500.00</span></div>
+          <div class="cat-bar"><div style="width: 26%"></div></div>
+        </div>
+        <div class="cat-row">
+          <div class="cat-label"><span>School</span><span>KES 360.00</span></div>
+          <div class="cat-bar"><div style="width: 19%"></div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Recent expenses</h2>
+        <div class="recent-row">
+          <div><strong>Lunch at cafeteria</strong><div class="muted small">Food · 28 Nov · M-Pesa</div></div>
+          <span>KES 250.00</span>
+        </div>
+        <div class="recent-row">
+          <div><strong>Matatu to town</strong><div class="muted small">Transport · 27 Nov · Cash</div></div>
+          <span>KES 100.00</span>
+        </div>
+        <div class="recent-row">
+          <div><strong>Safaricom data bundle</strong><div class="muted small">Airtime &amp; Data · 26 Nov · M-Pesa</div></div>
+          <span>KES 99.00</span>
+        </div>
+        <p><a href="expenses.html">See all expenses</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">PesaTrack: a student expense and budget tracker</footer>
+</body>
+</html>
