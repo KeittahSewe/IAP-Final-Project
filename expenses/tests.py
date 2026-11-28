@@ -153,3 +153,39 @@ class SecurityTests(TestCase):
             {"username": "dave", "email": "d@example.com", "password1": "12345678", "password2": "12345678"},
         )
         self.assertFalse(User.objects.filter(username="dave").exists())
+
+
+class ApiTests(TestCase):
+    def setUp(self):
+        self.today = timezone.localdate()
+        self.alice = User.objects.create_user("alice", password="StrongPass!234")
+        self.bob = User.objects.create_user("bob", password="StrongPass!234")
+        Expense.objects.create(user=self.alice, title="Lunch", amount=Decimal("250"), category="FOOD")
+        Expense.objects.create(user=self.alice, title="Matatu fare", amount=Decimal("100"), category="TRANSPORT")
+        Expense.objects.create(user=self.bob, title="Bob's data bundle", amount=Decimal("99"), category="AIRTIME")
+
+    def test_api_requires_login(self):
+        self.assertEqual(self.client.get(reverse("api_summary")).status_code, 401)
+        self.assertEqual(self.client.get(reverse("api_expenses")).status_code, 401)
+
+    def test_api_summary(self):
+        MonthlyBudget.objects.create(
+            user=self.alice, year=self.today.year, month=self.today.month, amount=Decimal("1000")
+        )
+        self.client.force_login(self.alice)
+        data = self.client.get(reverse("api_summary")).json()
+        self.assertEqual(data["total"], "350.00")
+        self.assertEqual(data["remaining"], "650.00")
+        self.assertEqual(data["expense_count"], 2)
+        self.assertEqual(data["by_category"][0]["category"], "FOOD")
+
+    def test_api_expenses_only_returns_own(self):
+        self.client.force_login(self.alice)
+        data = self.client.get(reverse("api_expenses")).json()
+        titles = {e["title"] for e in data["expenses"]}
+        self.assertEqual(titles, {"Lunch", "Matatu fare"})
+
+    def test_api_rejects_bad_month(self):
+        self.client.force_login(self.alice)
+        response = self.client.get(reverse("api_summary"), {"month": "13"})
+        self.assertEqual(response.status_code, 400)

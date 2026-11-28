@@ -1,3 +1,4 @@
+from datetime import date
 from decimal import Decimal
 
 from django.contrib import messages
@@ -6,6 +7,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
 from django.db.models import Q, Sum
+from django.http import JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.utils import timezone
@@ -18,7 +20,7 @@ from .models import Expense, MonthlyBudget
 # ---------- helpers ----------
 
 def month_summary(user, year, month):
-    """Totals for one user in one month."""
+    """Totals for one user in one month. Used by the dashboard and the API."""
     qs = Expense.objects.filter(user=user, date__year=year, date__month=month)
     total = qs.aggregate(total=Sum("amount"))["total"] or Decimal("0")
 
@@ -184,3 +186,73 @@ class ExpenseDeleteView(UserExpenseMixin, DeleteView):
     def form_valid(self, form):
         messages.success(self.request, "Expense deleted.")
         return super().form_valid(form)
+
+
+# ---------- JSON API ----------
+
+def api_login_required(view):
+    """Like login_required, but answers with JSON 401 instead of a redirect."""
+
+    def wrapper(request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            return JsonResponse({"error": "Authentication required"}, status=401)
+        return view(request, *args, **kwargs)
+
+    return wrapper
+
+
+def _parse_month(request):
+    today = timezone.localdate()
+    try:
+        year = int(request.GET.get("year", today.year))
+        month = int(request.GET.get("month", today.month))
+        date(year, month, 1)  # raises ValueError for a bad month
+        return year, month
+    except ValueError:
+        return None
+
+
+@api_login_required
+def api_expenses(request):
+    parsed = _parse_month(request)
+    if parsed is None:
+        return JsonResponse({"error": "Invalid year or month"}, status=400)
+    year, month = parsed
+    qs = Expense.objects.filter(user=request.user, date__year=year, date__month=month)
+    data = [
+        {
+            "id": e.id,
+            "title": e.title,
+            "amount": f"{e.amount:.2f}",
+            "category": e.category,
+            "payment_method": e.payment_method,
+            "date": e.date.isoformat(),
+            "note": e.note,
+        }
+        for e in qs
+    ]
+    return JsonResponse({"year": year, "month": month, "expenses": data})
+
+
+@api_login_required
+def api_summary(request):
+    parsed = _parse_month(request)
+    if parsed is None:
+        return JsonResponse({"error": "Invalid year or month"}, status=400)
+    s = month_summary(request.user, *parsed)
+    to_str = lambda v: f"{v:.2f}" if v is not None else None  # noqa: E731
+    return JsonResponse(
+        {
+            "year": s["year"],
+            "month": s["month"],
+            "total": to_str(s["total"]),
+            "budget": to_str(s["budget"]),
+            "remaining": to_str(s["remaining"]),
+            "over_budget": s["over_budget"],
+            "expense_count": s["count"],
+            "by_category": [
+                {"category": c["code"], "label": c["category"], "total": to_str(c["total"])}
+                for c in s["by_category"]
+            ],
+        }
+    )

@@ -29,7 +29,7 @@ University and college students who manage their own monthly upkeep. Each studen
 - [x] Phase 6: CRUD
 - [x] Phase 7: Authentication
 - [x] Phase 8: Security
-- [ ] Phase 9: APIs
+- [x] Phase 9: APIs
 - [ ] Phase 10: Deployment
 
 ## Course concepts covered so far
@@ -44,6 +44,7 @@ University and college students who manage their own monthly upkeep. Each studen
 | CRUD | Create, list, edit and delete views in `expenses/views.py`, with search, filters and pagination |
 | Authentication | Sign up, log in, log out, `login_required`, every expense belongs to a user |
 | Security | Secrets in environment variables, secure cookies and headers in production, users can't reach each other's data |
+| APIs | `/api/expenses/` and `/api/summary/` return JSON |
 
 ## Running it
 
@@ -72,6 +73,17 @@ Run the tests with `python manage.py test`.
 - `DJANGO_SECRET_KEY`, `DJANGO_DEBUG` and `DJANGO_ALLOWED_HOSTS` are read from environment variables (see `.env.example`)
 - When `DEBUG` is off, cookies are sent over HTTPS only and extra security headers are switched on
 - Log out is a POST request, so a link on another site can't log you out
+
+## API
+
+You need to be logged in (the API uses your browser session). If you aren't, it returns `401`.
+
+| Endpoint | What it returns |
+|---|---|
+| `GET /api/expenses/?year=2026&month=11` | All your expenses for that month |
+| `GET /api/summary/?year=2026&month=11` | Total, budget, amount remaining and totals per category |
+
+If you leave out `year` and `month` you get the current month.
 
 ## Project structure
 
