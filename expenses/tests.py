@@ -2,7 +2,7 @@ from datetime import timedelta
 from decimal import Decimal
 
 from django.contrib.auth.models import User
-from django.test import TestCase
+from django.test import Client, TestCase
 from django.urls import reverse
 from django.utils import timezone
 
@@ -114,3 +114,42 @@ class AuthTests(TestCase):
         self.client.force_login(self.alice)
         self.client.post(reverse("logout"))
         self.assertEqual(self.client.get(reverse("dashboard")).status_code, 302)
+
+
+class SecurityTests(TestCase):
+    def setUp(self):
+        self.alice = User.objects.create_user("alice", password="StrongPass!234")
+        self.bob = User.objects.create_user("bob", password="StrongPass!234")
+        self.bob_expense = Expense.objects.create(
+            user=self.bob, title="Bob's data bundle", amount=Decimal("99"), category="AIRTIME"
+        )
+
+    def test_cannot_touch_another_users_expense(self):
+        self.client.force_login(self.alice)
+        edit = self.client.get(reverse("expense_edit", args=[self.bob_expense.pk]))
+        delete = self.client.post(reverse("expense_delete", args=[self.bob_expense.pk]))
+        self.assertEqual(edit.status_code, 404)
+        self.assertEqual(delete.status_code, 404)
+        self.assertTrue(Expense.objects.filter(pk=self.bob_expense.pk).exists())
+
+    def test_post_without_csrf_token_is_rejected(self):
+        client = Client(enforce_csrf_checks=True)
+        client.force_login(self.alice)
+        response = client.post(
+            reverse("expense_add"),
+            {"title": "Sneaky", "amount": "10", "category": "FOOD",
+             "payment_method": "CASH", "date": timezone.localdate().isoformat()},
+        )
+        self.assertEqual(response.status_code, 403)
+        self.assertFalse(Expense.objects.filter(title="Sneaky").exists())
+
+    def test_logout_needs_post(self):
+        self.client.force_login(self.alice)
+        self.assertEqual(self.client.get(reverse("logout")).status_code, 405)
+
+    def test_weak_password_rejected(self):
+        self.client.post(
+            reverse("signup"),
+            {"username": "dave", "email": "d@example.com", "password1": "12345678", "password2": "12345678"},
+        )
+        self.assertFalse(User.objects.filter(username="dave").exists())
